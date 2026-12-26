@@ -211,3 +211,115 @@ body.light-theme #terminal-input {
     color: #ffffff !important;
     background: transparent !important;
 }
+
+/* ============================================================
+   V2 (26 Dec 2026, dusri baar): asal browser render audit ke
+   baad. Light theme me jo text sach me gayab the, wahi fix.
+   ============================================================ */
+
+/* About ka bada dabba light me bhi kaala tha, text kaala ho gaya tha */
+body.light-theme .about-container {
+    background: rgba(255, 255, 255, .82) !important;
+    border: 1px solid rgba(20, 33, 61, .10);
+}
+body.light-theme .about-intro,
+body.light-theme .about-container p {
+    color: rgba(20, 33, 61, .88) !important;
+}
+
+/* Outline buttons: safed text halke background par gayab tha */
+body.light-theme .cta-button.secondary,
+body.light-theme .hire-btn.outline,
+body.light-theme .hire-btn.secondary {
+    color: #0066aa !important;
+    background: rgba(255, 255, 255, .85) !important;
+}
+body.light-theme .cta-button.secondary *,
+body.light-theme .hire-btn.outline * { color: #0066aa !important; }
+
+/* Social cards (LinkedIn/GitHub/Instagram/Email) light me */
+body.light-theme .social-link,
+body.light-theme .social-link span,
+body.light-theme .social-link p {
+    color: #14213d !important;
+}
+body.light-theme .social-link {
+    background: rgba(255, 255, 255, .80) !important;
+    border-color: rgba(20, 33, 61, .14) !important;
+}
+
+/* App cards: platform naam, status, tech pills light me gehre rang */
+body.light-theme .app-platform-badge { color: rgba(20, 33, 61, .72) !important; }
+body.light-theme .app-card__status { color: #047857 !important; }
+body.light-theme .app-card__status--orange { color: #b45309 !important; }
+body.light-theme .app-card__status--purple { color: #7c3aed !important; }
+body.light-theme .app-card__status--teal { color: #0f766e !important; }
+body.light-theme .app-tech-pills span,
+body.light-theme .tech-pills span { color: #0f766e !important; }
+body.light-theme .viru-feature { color: #7c3aed !important; }
+body.light-theme .apps-view-all-btn { color: #047857 !important; }
+body.light-theme .cta-text { color: #0066aa !important; }
+body.light-theme .view-details-btn {
+    color: #5b21b6 !important;
+    background: rgba(167, 139, 250, .28) !important;
+}
+
+/* Hire-me tags halke grey the */
+body.light-theme .hire-me-card :where(span, li) { color: rgba(20, 33, 61, .82); }
+body.light-theme .hire-me-badge, body.light-theme .hire-me-badge *,
+body.light-theme .hire-btn.primary, body.light-theme .hire-btn.primary *,
+body.light-theme .hire-btn.coding-profile, body.light-theme .hire-btn.coding-profile *,
+body.light-theme .hire-btn.linkedin, body.light-theme .hire-btn.linkedin * {
+    color: #ffffff !important;
+}
+
+/* Terminal/chatbot dark panel hi rehte hain: andar safed text dono theme me */
+body .terminal-window, body .terminal-window *,
+body .chatbot-window, body .chatbot-window * {
+    color: rgba(255, 255, 255, .92) !important;
+}
+body .terminal-window #terminal-input { color: #ffffff !important; background: transparent !important; }
+body .terminal-window #terminal-input::placeholder { color: rgba(255,255,255,.55) !important; }
+body .chatbot-window .chat-input textarea,
+body .chatbot-window input { color: #14213d !important; }
+body .chatbot-window .chat-incoming p { color: #14213d !important; }
+
+/* Footer dono theme me saaf */
+body:not(.light-theme) .footer-title,
+body:not(.light-theme) .main-footer h3 { color: #ffffff !important; }
+body:not(.light-theme) .main-footer a,
+body:not(.light-theme) .main-footer li,
+body:not(.light-theme) .main-footer p { color: rgba(255,255,255,.86) !important; }
+body.light-theme .footer-title,
+body.light-theme .main-footer h3 { color: #14213d !important; }
+body.light-theme .main-footer a { color: rgba(20,33,61,.86) !important; }
+
+/* GitHub stat cards dark me */
+body:not(.light-theme) .github-stat-card,
+body:not(.light-theme) .github-stat-card * { color: rgba(255,255,255,.9) !important; }
+
+/* ---------- Smoothness v2: bacha hua blur bhi hatao ---------- */
+/* 63 jagah backdrop-filter tha; header ke alawa sab band, phone par
+   yahi scroll atkata hai. Glass look background se bana rahega. */
+body *:not(.main-header):not(.mobile-nav) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+.glowing-blob { filter: blur(45px); }
+@media (max-width: 768px) {
+    .glowing-blob { filter: blur(30px); opacity: .45; }
+    .main-header { backdrop-filter: blur(6px) !important; -webkit-backdrop-filter: blur(6px) !important; }
+}
+/* Hover tilt/transform phone par band: scroll me jank karta hai */
+@media (hover: none) {
+    .project-card:hover, .pub-card:hover, .about-card:hover,
+    .app-card:hover, .skill-item:hover, .contact-card:hover {
+        transform: none !important;
+    }
+}
+/* Chatbot incoming bubble: halka bubble, kaala text dono theme me */
+body .chatbot-window .chat-incoming p {
+    background: #eef2f7 !important;
+    color: #14213d !important;
+}
+body .chatbot-window .chat-outgoing p { color: #ffffff !important; }
