@@ -877,7 +877,7 @@ function initParticles() {
 
     // Optimize settings based on user screen width
     const isMobile = window.innerWidth < 768;
-    const particleCount = isMobile ? 20 : 48;
+    const particleCount = isMobile ? 14 : 36;
     const maxDistance = 80;
     let frame = 0;
     let canvasVisible = true;
@@ -973,12 +973,7 @@ function initParticles() {
         draw() {
             ctx.save();
             
-            // Soft glow for larger stars to maintain high performance
-            if (this.size > 1.8) {
-                ctx.shadowBlur = this.size * 2.5;
-                ctx.shadowColor = `hsla(${this.hue}, 100%, 70%, ${this.alpha})`;
-            }
-            
+
             ctx.fillStyle = `hsla(${this.hue}, 100%, 80%, ${this.alpha})`;
             
             // Draw 4-pointed sparkle star shape
@@ -1183,13 +1178,14 @@ function handleContactSubmit(e) {
 const scrollTopBtn = document.getElementById('scrollTopBtn');
 
 if (scrollTopBtn) {
+    let scrollTopFrame = null;
     window.addEventListener('scroll', () => {
-        if (window.scrollY > 300) {
-            scrollTopBtn.classList.add('visible');
-        } else {
-            scrollTopBtn.classList.remove('visible');
-        }
-    });
+        if (scrollTopFrame) return;
+        scrollTopFrame = requestAnimationFrame(() => {
+            scrollTopBtn.classList.toggle('visible', window.scrollY > 300);
+            scrollTopFrame = null;
+        });
+    }, { passive: true });
 
     scrollTopBtn.addEventListener('click', (e) => {
         e.preventDefault();
@@ -1242,12 +1238,16 @@ function initScrollProgressBar() {
     progressBar.className = 'scroll-progress-bar';
     document.body.prepend(progressBar);
 
+    let progressFrame = null;
     window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const scrollPercent = (scrollTop / docHeight) * 100;
-        progressBar.style.width = scrollPercent + '%';
-    });
+        if (progressFrame) return;
+        progressFrame = requestAnimationFrame(() => {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = docHeight > 0 ? Math.min(1, window.scrollY / docHeight) : 0;
+            progressBar.style.transform = `scaleX(${ratio})`;
+            progressFrame = null;
+        });
+    }, { passive: true });
 }
 
 // ==========================================================================
@@ -1988,3 +1988,11 @@ function initMotionPolish() {
 
 document.addEventListener('DOMContentLoaded', initMotionPolish);
 
+
+// Image loading polish: async decode + lazy below the fold (smooth scroll)
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('img').forEach((img, i) => {
+        img.decoding = 'async';
+        if (i > 2 && !img.hasAttribute('loading')) img.loading = 'lazy';
+    });
+});

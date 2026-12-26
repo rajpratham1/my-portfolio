@@ -1,0 +1,213 @@
+/* ============================================================
+   Smoothness + theme text contrast fixes (26 Dec 2026)
+   Loaded LAST so it wins over earlier sheets. No content/data
+   changes: only performance, motion and text visibility.
+   ============================================================ */
+
+/* ---------- Smooth rendering basics ---------- */
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Moving effects stay on the compositor: transform/opacity only */
+.animate-on-scroll, .stagger-reveal, .project-card, .pub-card,
+.about-card, .contact-card, .app-card, .skill-item, .fav-website-item {
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+}
+.animate-on-scroll.visible, .stagger-reveal.visible {
+    will-change: auto;
+}
+
+/* Background blobs: cheap, contained, never block scroll */
+.glowing-blobs-container {
+    contain: strict;
+    pointer-events: none;
+}
+.glowing-blob {
+    will-change: transform;
+    transform: translateZ(0);
+    filter: blur(60px);
+}
+
+/* backdrop-filter on dozens of cards is the main scroll jank source.
+   Keep the glass look on header/nav/modals, drop it on repeated cards. */
+.project-card, .pub-card, .about-card, .contact-card, .skill-item,
+.skill-card, .app-card, .apps-detail-card, .hire-me-card,
+.fav-website-item, .github-skill-card, .security-block, .split-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Scroll progress: transform instead of width (no layout per frame) */
+.scroll-progress-bar {
+    width: 100% !important;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    will-change: transform;
+}
+
+/* Images: no layout shift jank while scrolling */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Off-screen sections skip rendering work until near viewport */
+section:not(.hero-section) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+}
+
+/* Mobile: lighter effects, still smooth */
+@media (max-width: 768px) {
+    .glowing-blob { filter: blur(40px); opacity: .5; }
+    .main-header, .mobile-nav, .chatbot-window, .hire-me-card {
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+    }
+    * { -webkit-tap-highlight-color: transparent; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+    .glowing-blob, .animate-on-scroll, .stagger-reveal { will-change: auto; }
+}
+
+/* ============================================================
+   THEME TEXT VISIBILITY — every text readable in both themes
+   ============================================================ */
+
+/* ----- Dark theme (default): lift muted text ----- */
+body:not(.light-theme) {
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, .86);
+}
+body:not(.light-theme) :where(
+    .section-subtitle, .about-intro, .about-me, .project-description,
+    .project-info p, .pub-desc, .contact-card p, .about-card p,
+    .app-card__desc, .apps-detail-desc, .apps-detail-tagline,
+    .detail-tagline, .detail-section-content, .ai-description,
+    .hire-me-message, .calendar-note, .overlay-footer, .about-footer-text,
+    .apps-overlay-subtitle, .skill-info, .email, .click-hint,
+    .terminal-hint, .main-footer p, .main-footer li, .main-footer span
+) {
+    color: rgba(255, 255, 255, .88) !important;
+}
+body:not(.light-theme) :where(
+    .section-title, .projects-title, .category-title, .pub-title,
+    .contact-card h3, .about-card h3, .skill-name, .skill-info-box h4,
+    .app-card__meta h3, .detail-section-title, .social-title,
+    .nav-link, .logo, .hero-text p, .typing-text
+) {
+    color: #ffffff;
+}
+/* Gradient headings keep their gradient in dark */
+body:not(.light-theme) .section-title,
+body:not(.light-theme) .hero-text h1 .gradient-text {
+    -webkit-text-fill-color: transparent;
+}
+
+/* ----- Light theme: dark text everywhere it was white/pale ----- */
+body.light-theme {
+    --text-primary: #14213d;
+    --text-secondary: rgba(20, 33, 61, .84);
+    --card-bg: rgba(255, 255, 255, .72);
+    --border-color: rgba(20, 33, 61, .14);
+    color: #14213d;
+}
+body.light-theme :where(
+    h1, h2, h3, h4, h5, h6, p, li, label, small, strong, em,
+    .section-subtitle, .about-intro, .about-me, .project-description,
+    .project-info p, .project-info h3, .pub-desc, .pub-title,
+    .contact-card p, .contact-card h3, .contact-card-text h3,
+    .about-card p, .about-card h3, .category-title, .skill-name,
+    .skill-info, .skill-info-box h4, .skill-percent, .skill-percentage,
+    .app-card__desc, .app-card__meta h3, .app-stat,
+    .apps-detail-desc, .apps-detail-tagline, .apps-feature-item p,
+    .apps-overlay-subtitle, .detail-tagline, .detail-section-content,
+    .detail-section-title, .ai-description, .hire-me-message,
+    .calendar-note, .overlay-footer, .about-footer-text, .email,
+    .click-hint, .social-title, .nav-link, .logo, .hero-text p,
+    .main-footer p, .main-footer li, .main-footer span, .main-footer a,
+    .expertise-badge span, .tech-tags span, .tech-stack-list li,
+    .security-list li, .clean-list li, .viru-item, .signature
+) {
+    color: #14213d !important;
+}
+/* Secondary/muted text in light: readable, not washed out */
+body.light-theme :where(
+    .section-subtitle, .project-description, .pub-desc, .about-card p,
+    .contact-card p, .app-card__desc, .apps-detail-desc,
+    .detail-section-content, .ai-description, .hire-me-message,
+    .calendar-note, .overlay-footer, .about-footer-text, .click-hint
+) {
+    color: rgba(20, 33, 61, .84) !important;
+}
+/* Gradient headings stay gradient (visible on light) */
+body.light-theme .section-title,
+body.light-theme .hero-text h1 .gradient-text,
+body.light-theme .projects-title {
+    -webkit-text-fill-color: transparent;
+}
+/* Cards get a light surface so dark text sits on light bg */
+body.light-theme :where(
+    .project-card, .pub-card, .about-card, .contact-card, .skill-item,
+    .skill-card, .app-card, .apps-detail-card, .hire-me-card,
+    .fav-website-item, .security-block, .split-card, .contact-form
+) {
+    background: rgba(255, 255, 255, .78) !important;
+    border-color: rgba(20, 33, 61, .12) !important;
+}
+/* Inputs/placeholders in light */
+body.light-theme :where(.form-input, .form-textarea, input, textarea, select) {
+    color: #14213d !important;
+    background: rgba(255, 255, 255, .9) !important;
+}
+body.light-theme :where(input, textarea)::placeholder {
+    color: rgba(20, 33, 61, .55) !important;
+}
+body:not(.light-theme) :where(input, textarea)::placeholder {
+    color: rgba(255, 255, 255, .55) !important;
+}
+/* Buttons/badges with coloured backgrounds keep white text in both themes */
+body.light-theme :where(
+    .cta-button, .hire-btn, .fav-btn, .app-download-btn, .apps-dl-btn,
+    .pub-btn, .detail-btn, .contact-card-btn, .project-link,
+    .view-details-btn, .card-badge, .app-platform-badge, .adb,
+    .hire-me-badge, .my-creation-badge, .cybersecurity-badge,
+    .theme-toggle-btn, .scroll-top-btn, .send-btn, .cert-tab.active
+),
+body.light-theme :where(
+    .cta-button, .hire-btn, .fav-btn, .app-download-btn, .apps-dl-btn,
+    .pub-btn, .detail-btn, .contact-card-btn, .project-link,
+    .view-details-btn, .card-badge, .app-platform-badge, .adb,
+    .hire-me-badge, .my-creation-badge, .cybersecurity-badge
+) :where(span, i, strong) {
+    color: #ffffff !important;
+}
+/* Terminal & chatbot stay dark panels in both themes: white text there */
+body.light-theme :where(
+    .terminal-window, .terminal-body, .chatbot-window, .chatbox
+) :where(p, span, li, div, h3, h4) {
+    color: rgba(255, 255, 255, .92) !important;
+}
+body.light-theme #terminal-input {
+    color: #ffffff !important;
+    background: transparent !important;
+}

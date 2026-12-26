@@ -126,7 +126,7 @@
                 'Role-based access control (Shopkeeper/Admin)',
                 'Secure payment integration with UPI'
             ],
-            liveUrl: 'https://billorax.vercel.app/',
+            liveUrl: 'https://www.billorax.live/',
             githubUrl: 'https://github.com/rajpratham1/BilloraX'
         },
 

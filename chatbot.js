@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         project_billorax: {
             keywords: ["billorax", "billing", "inventory", "gst"],
-            response: "📊 **BilloraX** is a complete billing & inventory management solution for Indian businesses. It features GST reports, thermal printing, and an online store system.<br><a href='https://billorax.vercel.app/' target='_blank'>Visit BilloraX</a>"
+            response: "📊 **BilloraX** is a complete billing & inventory management solution for Indian businesses. It features GST reports, thermal printing, and an online store system.<br><a href='https://www.billorax.live/' target='_blank'>Visit BilloraX</a>"
         },
         project_privychat: {
             keywords: ["privychat", "chat", "anonymous", "message"],
