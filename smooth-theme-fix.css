@@ -323,3 +323,59 @@ body .chatbot-window .chat-incoming p {
     color: #14213d !important;
 }
 body .chatbot-window .chat-outgoing p { color: #ffffff !important; }
+
+/* ============================================================
+   V3 (26 Dec 2026, live check ke baad bacha hua):
+   captcha equation, halke icons, VIRU pills, GitHub images.
+   ============================================================ */
+
+/* CRITICAL: captcha equation light me safed-on-safed gayab thi
+   (inline style color:white tha) */
+body.light-theme #math-question { color: #14213d !important; }
+body.light-theme .contact-form .form-group:has(#math-question) {
+    background: rgba(20, 33, 61, .06) !important;
+    border-color: rgba(0, 102, 170, .35) !important;
+}
+body.light-theme .contact-form .form-group:has(#math-question) label {
+    color: #0066aa !important;
+}
+
+/* GitHub social icon light me bahut halka (#e1e4e8) tha */
+body.light-theme .social-link.github i { color: #24292e !important; }
+body.light-theme .social-link.twitter i { color: #14213d !important; }
+
+/* Decorative safed icons light me gayab: rocket / android / shield */
+body.light-theme .split-card .icon-container,
+body.light-theme .split-card .icon-container i { color: #0066aa !important; }
+body.light-theme .projects-card-bg .icon-container i { color: #be185d !important; }
+body.light-theme .app-platform-badge i,
+body.light-theme .adb i,
+body.light-theme .apps-detail-card .fa-android { color: #047857 !important; }
+body.light-theme .skill-icon-box { color: #0066aa !important; background: rgba(0, 119, 181, .12) !important; }
+body.light-theme .skills-category:nth-child(2) .skill-icon-box { color: #c81e1e !important; background: rgba(220, 38, 38, .10) !important; }
+body.light-theme .fullstack-badge > i { color: #0066aa !important; }
+body.light-theme .cybersecurity-badge > i { color: #c81e1e !important; }
+
+/* VIRU "Free Forever" pills: dono theme me contrast badhao */
+body .viru-feature {
+    color: rgba(255, 255, 255, .94) !important;
+    background: rgba(139, 43, 226, .20) !important;
+    border-color: rgba(192, 132, 252, .45) !important;
+    font-weight: 600;
+}
+body .viru-feature i { color: #e9d5ff !important; }
+body.light-theme .viru-feature {
+    color: #4c1d95 !important;
+    background: rgba(124, 58, 237, .16) !important;
+    border-color: rgba(124, 58, 237, .45) !important;
+}
+body.light-theme .viru-feature i { color: #6d28d9 !important; }
+
+/* GitHub stats/contribution images: card me fit, broken alt na dikhe */
+.github-stat-card img, .contribution-graph img, .github-heatmap-img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+.contribution-graph img { width: 100%; }
