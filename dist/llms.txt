@@ -1,0 +1,11 @@
+# Pratham Kumar
+
+> Portfolio of Pratham Kumar, Full Stack Developer and Founder & CEO of BilloraX.
+
+- Website: https://prathamkumar.me/
+- GitHub: https://github.com/rajpratham1
+- LinkedIn: https://www.linkedin.com/in/pratham-kumar-2a4b151a7
+- WebFolio: https://webfolio.page/
+- BilloraX: https://www.billorax.live/
+
+Skills: React, Next.js, TypeScript, Node.js, Python, FastAPI, MongoDB, PostgreSQL.
