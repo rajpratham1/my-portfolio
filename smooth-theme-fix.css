@@ -379,3 +379,22 @@ body.light-theme .viru-feature i { color: #6d28d9 !important; }
     margin: 0 auto;
 }
 .contribution-graph img { width: 100%; }
+
+/* ===== Perf v2 (28 Dec 2026): smooth scroll + fast images ===== */
+/* Blanket will-change on many cards forces huge layers -> scroll jank */
+.animate-on-scroll,.stagger-reveal,.project-card,.pub-card,.about-card,
+.contact-card,.app-card,.skill-item,.fav-website-item{will-change:auto}
+.glowing-blob{filter:blur(45px);will-change:auto}
+@media (max-width:768px){
+  .glowing-blob{filter:blur(30px);opacity:.35}
+  .main-header,.mobile-nav,.chatbot-window,.hire-me-card{
+    backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important}
+}
+/* content-visibility caused scrollbar jumps on long page */
+section:not(.hero-section){content-visibility:visible}
+/* Light reveal animation (transform/opacity only) */
+.motion-reveal{opacity:0;transform:translateY(18px);
+  transition:opacity .55s ease,transform .55s ease;transition-delay:var(--motion-delay,0ms)}
+.motion-reveal.motion-visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.motion-reveal{opacity:1;transform:none;transition:none}}
+img{content-visibility:auto}

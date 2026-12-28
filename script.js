@@ -877,7 +877,7 @@ function initParticles() {
 
     // Optimize settings based on user screen width
     const isMobile = window.innerWidth < 768;
-    const particleCount = isMobile ? 14 : 36;
+    const particleCount = isMobile ? 8 : 24;
     const maxDistance = 80;
     let frame = 0;
     let canvasVisible = true;
@@ -1667,9 +1667,9 @@ function initSmoothScroll() {
     // Initialize Lenis for smooth scrolling
     // smoothTouch MUST remain false — enabling it causes passive listener violations
     // (browser fires 100s of "Ignored attempt to cancel a touchmove" interventions)
-    if (typeof Lenis !== 'undefined') {
+    if (typeof Lenis !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         lenisInstance = new Lenis({
-            duration: 1.2,
+            duration: 0.85,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             direction: 'vertical',
             gestureDirection: 'vertical',
