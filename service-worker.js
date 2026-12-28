@@ -5,7 +5,7 @@
 // Ab: hamesha network se fresh, cache sirf offline fallback ke liye.
 // ==========================================================================
 
-const CACHE_NAME = 'pk-portfolio-v4';
+const CACHE_NAME = 'pk-portfolio-v5';
 const OFFLINE_URL = './offline.html';
 
 self.addEventListener('install', (event) => {
