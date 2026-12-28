@@ -1,0 +1,67 @@
+/* Hard animations, GPU-friendly: transform/opacity only, no blur.
+   Mobile gets lighter versions; reduced-motion turns everything off. */
+
+/* Scroll progress bar */
+.ha-progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:9998;pointer-events:none;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent-color,#00aeff),#00e5ff,#7c4dff)}
+
+/* Reveal: rise + slight scale + rotate, staggered via --ha-d */
+.ha-reveal{opacity:0;transform:translate3d(0,42px,0) scale(.97) rotateX(6deg);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--ha-d,0ms);will-change:opacity,transform}
+.ha-reveal.ha-in{opacity:1;transform:none}
+.ha-reveal.ha-done{will-change:auto;transition-delay:0ms}
+
+/* Section title: gradient shine sweep + underline grow */
+.section-title .title-line{background:linear-gradient(110deg,currentColor 40%,var(--accent-color,#00aeff) 50%,currentColor 60%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+.ha-in .title-line,.section-title.ha-in .title-line{animation:ha-shine 1.6s ease .15s both}
+@keyframes ha-shine{from{background-position:120% 0}to{background-position:-40% 0}}
+.section-title{position:relative}
+.section-title::after{content:"";display:block;height:3px;width:min(180px,45%);margin:10px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,var(--accent-color,#00aeff),transparent);transform:scaleX(0);transition:transform .9s cubic-bezier(.22,1,.36,1) .2s}
+.section-title.ha-in::after{transform:scaleX(1)}
+
+/* Cards: 3D tilt (JS sets --rx/--ry) + spotlight + lift */
+.ha-tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .35s cubic-bezier(.22,1,.36,1);position:relative}
+.ha-tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(0,174,255,.16),transparent 65%)}
+.ha-tilt:hover{--ty:-6px}
+.ha-tilt:hover::before{opacity:1}
+.ha-tilt img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.ha-tilt:hover img{transform:scale(1.06)}
+
+/* Buttons: shine sweep + press */
+a.btn,button.btn,.project-link,.pub-btn,.contact-card-btn,.apps-dl-btn{position:relative;overflow:hidden}
+a.btn::after,button.btn::after,.project-link::after,.pub-btn::after,.contact-card-btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .65s ease}
+a.btn:hover::after,button.btn:hover::after,.project-link:hover::after,.pub-btn:hover::after,.contact-card-btn:hover::after{left:130%}
+a.btn:active,button.btn:active{transform:scale(.96)}
+
+/* Skill bars: shimmer while filling */
+.skill-bar-fill{position:relative;overflow:hidden}
+.skill-bar-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);background-size:220% 100%;animation:ha-bar 2.2s linear infinite}
+@keyframes ha-bar{from{background-position:130% 0}to{background-position:-60% 0}}
+
+/* Icons pop on card hover */
+.skill-card i,.about-card i,.contact-card i{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.skill-card:hover i,.about-card:hover i,.contact-card:hover i{transform:translateY(-4px) scale(1.18) rotate(-6deg)}
+
+/* Hero entrance */
+.ha-hero>*{animation:ha-rise .9s cubic-bezier(.22,1,.36,1) both}
+.ha-hero>*:nth-child(2){animation-delay:.12s}.ha-hero>*:nth-child(3){animation-delay:.24s}
+.ha-hero>*:nth-child(4){animation-delay:.36s}.ha-hero>*:nth-child(5){animation-delay:.48s}
+@keyframes ha-rise{from{opacity:0;transform:translate3d(0,36px,0)}to{opacity:1;transform:none}}
+
+/* Floating profile glow ring (opacity/transform only) */
+.profile-photo,.hero-image img,.about-image img{animation:ha-float 5s ease-in-out infinite}
+@keyframes ha-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* Nav link underline slide */
+.nav-link{position:relative}
+.nav-link::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;border-radius:2px;background:var(--accent-color,#00aeff);transform:scaleX(0);transform-origin:100% 50%;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1);transform-origin:0 50%}
+
+@media (max-width:768px){
+  .ha-reveal{transform:translate3d(0,26px,0) scale(.985)}
+  .ha-tilt:hover{--ty:0}
+  .ha-tilt:hover img{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .ha-reveal{opacity:1;transform:none;transition:none}
+  .ha-hero>*,.profile-photo,.hero-image img,.about-image img,.skill-bar-fill::after{animation:none}
+  .section-title::after{transform:scaleX(1);transition:none}
+}
