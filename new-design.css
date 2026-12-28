@@ -1,0 +1,111 @@
+/* NEW DESIGN PREVIEW — data/DOM unchanged, look only */
+:root{--ink:#14101f;--ink2:#1e1833;--paper:#f6f1e7;--lime:#c8f169;--coral:#ff6b4a;--violet:#8b7cff;--pink:#ff9ecf;--mut:#b9b2cc;--line:rgba(246,241,231,.14);--card:#211a38;--ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth!important}
+body{background:var(--ink)!important;color:var(--paper)!important;font-family:Poppins,system-ui,sans-serif!important;overflow-x:hidden!important}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(700px 420px at 12% -5%,rgba(139,124,255,.34),transparent 65%),radial-gradient(650px 420px at 92% 8%,rgba(255,107,74,.26),transparent 65%),radial-gradient(800px 600px at 50% 115%,rgba(200,241,105,.14),transparent 65%)}
+#nd-progress{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--lime),var(--coral),var(--pink));z-index:99999}
+#nd-glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(200,241,105,.13),transparent 65%);transform:translate(-50%,-50%);left:-600px;top:-600px}
+section,header,footer,nav{position:relative;z-index:2}
+#global-preloader{animation:nd-pre .7s var(--ease) 1.1s forwards!important}
+@keyframes nd-pre{to{opacity:0;visibility:hidden}}
+/* nav */
+header,nav,.navbar,.nav-container{background:rgba(20,16,31,.72)!important;backdrop-filter:blur(14px)!important;border-bottom:1px solid var(--line)!important}
+.nav-link{color:var(--paper)!important;font-weight:600!important;letter-spacing:.02em}
+.nav-link:hover{color:var(--lime)!important}
+/* hero */
+.hero-section{min-height:100svh!important;display:flex!important;align-items:center!important;padding:130px 0 90px!important;background:transparent!important}
+.hero-section h1{font-size:clamp(3.2rem,9vw,7.5rem)!important;line-height:.95!important;letter-spacing:-.04em!important;font-weight:800!important;color:var(--paper)!important}
+.hero-section h1 span,.hero-section .highlight,.typing-text,#primary-typing{background:linear-gradient(92deg,var(--lime),var(--pink) 55%,var(--coral))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.hero-section p{color:var(--mut)!important;font-size:clamp(1rem,1.6vw,1.2rem)!important;line-height:1.75!important;max-width:620px}
+.hero-section img{border-radius:36px!important;border:3px solid var(--lime)!important;box-shadow:18px 18px 0 var(--coral),0 30px 70px rgba(0,0,0,.5)!important;animation:nd-float 6s ease-in-out infinite}
+@keyframes nd-float{50%{transform:translateY(-14px) rotate(-1deg)}}
+/* headings */
+.section-title,h2{font-size:clamp(2.2rem,5vw,4rem)!important;letter-spacing:-.03em!important;font-weight:800!important;color:var(--paper)!important;line-height:1.05!important}
+.title-line{background:linear-gradient(90deg,var(--lime),var(--coral))!important;height:6px!important;border-radius:99px!important}
+h3,h4{color:var(--paper)!important}
+p,li,span{color:inherit}
+section p{color:var(--mut)!important;line-height:1.75!important}
+/* cards — every existing card type, same data */
+.about-card,.project-card,.app-card,.pub-card,.skill-card,.contact-card,.fav-website-item,.hire-me-card,.github-stat-card,.terminal-window,.skills-category{background:linear-gradient(160deg,#261e44,#1b1530)!important;border:1px solid var(--line)!important;border-radius:28px!important;box-shadow:0 18px 45px rgba(0,0,0,.35)!important;transition:transform .45s var(--ease),border-color .45s,box-shadow .45s!important;overflow:hidden}
+.about-card:hover,.project-card:hover,.app-card:hover,.pub-card:hover,.skill-card:hover,.contact-card:hover,.fav-website-item:hover{transform:translateY(-10px) rotate(-.4deg)!important;border-color:var(--lime)!important;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 1px var(--lime)!important}
+.project-card img,.pub-card img,.fav-website-item img,.app-card img{border-radius:20px!important;transition:transform .6s var(--ease)!important}
+.project-card:hover img,.pub-card:hover img,.fav-website-item:hover img{transform:scale(1.06) rotate(1deg)!important}
+i.fas,i.fab{color:var(--lime)!important}
+.skill-icon-box,.app-card__icon{background:linear-gradient(135deg,var(--violet),var(--coral))!important;border-radius:18px!important}
+.skill-icon-box i{color:#fff!important}
+/* buttons & tags */
+a.btn,button,.hire-btn,.pub-btn,.fav-btn,.view-details-btn,.apps-dl-btn,.contact-card-btn,.project-link{border-radius:999px!important;font-weight:700!important;transition:transform .35s var(--ease),box-shadow .35s!important}
+.btn-primary,.primary,.hire-btn{background:var(--lime)!important;color:var(--ink)!important;border:none!important;box-shadow:0 12px 30px rgba(200,241,105,.28)!important}
+.btn-primary:hover,.primary:hover,.hire-btn:hover{transform:translateY(-4px) scale(1.03)!important;box-shadow:0 18px 40px rgba(200,241,105,.4)!important}
+.secondary,.btn-secondary{background:transparent!important;color:var(--paper)!important;border:2px solid var(--coral)!important}
+.tech-tags span,.tech-stack span,.badge,.tag{background:rgba(200,241,105,.13)!important;color:var(--lime)!important;border:1px solid rgba(200,241,105,.35)!important;border-radius:999px!important;padding:4px 12px!important}
+.skill-bar-container{background:rgba(246,241,231,.12)!important;border-radius:99px!important;height:10px!important;overflow:hidden}
+.skill-bar-fill{background:linear-gradient(90deg,var(--violet),var(--pink),var(--coral))!important;border-radius:99px!important}
+section{padding:110px 0!important;background:transparent!important}
+.about-section,.featured-projects-section,.apps-showcase-section,.contact-section{background:rgba(246,241,231,.025)!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
+footer{background:#0d0a17!important;border-top:3px solid var(--lime)!important;color:var(--mut)!important}
+input,textarea,select{background:#1b1530!important;color:var(--paper)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:14px 18px!important}
+input:focus,textarea:focus{border-color:var(--lime)!important;outline:none!important;box-shadow:0 0 0 4px rgba(200,241,105,.18)!important}
+.projects-overlay,.overlay,.modal{background:rgba(13,10,23,.94)!important;backdrop-filter:blur(10px)!important}
+.projects-container{background:var(--ink2)!important;border:1px solid var(--line)!important;border-radius:32px!important}
+#scrollTopBtn{background:var(--coral)!important;color:#fff!important;border-radius:50%!important;box-shadow:0 14px 34px rgba(255,107,74,.45)!important}
+::selection{background:var(--lime);color:var(--ink)}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--ink)}::-webkit-scrollbar-thumb{background:linear-gradient(var(--violet),var(--coral));border-radius:99px}
+/* reveal (JS adds .nd-in) */
+.nd-reveal{opacity:0;transform:translateY(46px) scale(.98);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.nd-reveal.nd-in{opacity:1;transform:none}
+@media(max-width:768px){section{padding:72px 0!important}.hero-section{padding-top:110px!important}.hero-section img{box-shadow:10px 10px 0 var(--coral)!important}#nd-glow{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.nd-reveal{opacity:1;transform:none}}
+/* force new palette over light-theme */
+html body,html body.light-theme,html body.dark-theme{background:var(--ink)!important;color:var(--paper)!important}
+html body .hero-section,html body.light-theme .hero-section{background:transparent!important}
+html body .hero-text h1{color:var(--paper)!important;background:none!important;-webkit-text-fill-color:var(--paper)!important}
+html body .hero-text p,html body .about-me,html body .email,html body .subtitle-wrapper{color:var(--mut)!important}
+html body .cta-button{background:var(--lime)!important;color:var(--ink)!important;border:none!important;border-radius:999px!important;padding:16px 34px!important;font-weight:800!important;box-shadow:0 14px 34px rgba(200,241,105,.35)!important}
+html body .cta-button.secondary,html body .hero-buttons a:nth-child(2){background:transparent!important;color:var(--paper)!important;border:2px solid var(--coral)!important}
+html body .expertise-badge{background:rgba(200,241,105,.1)!important;border:1px solid rgba(200,241,105,.4)!important;border-radius:999px!important;color:var(--lime)!important}
+html body .expertise-badge span{color:var(--lime)!important}
+html body header,html body .navbar,html body nav{background:rgba(20,16,31,.85)!important}
+html body .logo,html body .nav-logo{color:var(--lime)!important}
+html body section{background:transparent!important}
+html body .about-section,html body .featured-projects-section,html body .apps-showcase-section,html body .contact-section{background:rgba(246,241,231,.025)!important}
+html body h1,html body h2,html body h3,html body h4{color:var(--paper)!important}
+html body p,html body li{color:var(--mut)!important}
+html body.light-theme p,html body.light-theme li,html body.light-theme .about-me,html body.light-theme .email,html body.light-theme .subtitle-wrapper{color:#c9c2dc!important}
+html body .main-header{background:rgba(20,16,31,.88)!important;backdrop-filter:blur(14px)!important}
+html body .main-header .nav-link,html body .desktop-nav a{color:var(--paper)!important;background:transparent!important}
+html body .main-header .logo,html body .main-header a:first-child{color:var(--lime)!important}
+html body .expertise-badge span,html body.light-theme .expertise-badge span{color:var(--lime)!important}
+html body .hero-buttons a:nth-child(2){background:transparent!important;color:var(--paper)!important}
+html body.light-theme .main-header,html body:not(.light-theme) .main-header{background:rgba(20,16,31,.92)!important}
+html body.light-theme .desktop-nav,html body .desktop-nav{background:transparent!important}
+
+/* === LIGHT THEME variant of new design (theme toggle) ===
+   Dark is default new look; body.light-theme gets cream version,
+   same layout/animations, readable dark text. */
+html body.light-theme{background:#f6f1e7!important;color:#1d1730!important}
+html body.light-theme::before{background:radial-gradient(700px 420px at 12% -5%,rgba(139,124,255,.20),transparent 65%),radial-gradient(650px 420px at 92% 8%,rgba(255,107,74,.16),transparent 65%),radial-gradient(800px 600px at 50% 115%,rgba(140,190,60,.16),transparent 65%)}
+html body.light-theme .main-header,html body.light-theme header,html body.light-theme .navbar,html body.light-theme nav{background:rgba(246,241,231,.9)!important;border-bottom:1px solid rgba(29,23,48,.12)!important}
+html body.light-theme .nav-link,html body.light-theme .desktop-nav a{color:#1d1730!important}
+html body.light-theme .nav-link:hover{color:#c2410c!important}
+html body.light-theme .logo,html body.light-theme .nav-logo,html body.light-theme .main-header a:first-child{color:#4d7c0f!important}
+html body.light-theme h1,html body.light-theme h2,html body.light-theme h3,html body.light-theme h4,html body.light-theme .hero-text h1,html body.light-theme .section-title{color:#1d1730!important;-webkit-text-fill-color:#1d1730}
+html body.light-theme .hero-section h1 span,html body.light-theme .typing-text,html body.light-theme #primary-typing{-webkit-text-fill-color:transparent}
+html body.light-theme p,html body.light-theme li,html body.light-theme .about-me,html body.light-theme .email,html body.light-theme .subtitle-wrapper,html body.light-theme section p{color:#4a4266!important}
+html body.light-theme .about-card,html body.light-theme .project-card,html body.light-theme .app-card,html body.light-theme .pub-card,html body.light-theme .skill-card,html body.light-theme .contact-card,html body.light-theme .fav-website-item,html body.light-theme .hire-me-card,html body.light-theme .github-stat-card,html body.light-theme .skills-category{background:linear-gradient(160deg,#ffffff,#f3ecdd)!important;border:1px solid rgba(29,23,48,.12)!important;box-shadow:0 18px 45px rgba(29,23,48,.12)!important;color:#1d1730!important}
+html body.light-theme .terminal-window{background:#1d1730!important}
+html body.light-theme .about-section,html body.light-theme .featured-projects-section,html body.light-theme .apps-showcase-section,html body.light-theme .contact-section{background:rgba(29,23,48,.035)!important;border-top:1px solid rgba(29,23,48,.1)!important;border-bottom:1px solid rgba(29,23,48,.1)!important}
+html body.light-theme i.fas,html body.light-theme i.fab{color:#4d7c0f!important}
+html body.light-theme .skill-icon-box i,html body.light-theme .app-card__icon i{color:#fff!important}
+html body.light-theme .tech-tags span,html body.light-theme .tech-stack span,html body.light-theme .badge,html body.light-theme .tag{background:rgba(140,190,60,.16)!important;color:#3f6212!important;border:1px solid rgba(140,190,60,.45)!important}
+html body.light-theme .expertise-badge{background:rgba(140,190,60,.14)!important;border:1px solid rgba(140,190,60,.5)!important}
+html body.light-theme .expertise-badge span{color:#3f6212!important}
+html body.light-theme .cta-button{background:#a3d94e!important;color:#1d1730!important}
+html body.light-theme .cta-button.secondary,html body.light-theme .hero-buttons a:nth-child(2){background:transparent!important;color:#1d1730!important;border:2px solid var(--coral)!important}
+html body.light-theme .skill-bar-container{background:rgba(29,23,48,.12)!important}
+html body.light-theme input,html body.light-theme textarea,html body.light-theme select{background:#fff!important;color:#1d1730!important;border:1px solid rgba(29,23,48,.2)!important}
+html body.light-theme footer{background:#ece3d0!important;color:#4a4266!important}
+html body.light-theme .projects-container{background:#f6f1e7!important}
+html body.light-theme .projects-overlay,html body.light-theme .overlay,html body.light-theme .modal{background:rgba(246,241,231,.94)!important}
+html body.light-theme h1,html body.light-theme h2,html body.light-theme h3,html body.light-theme h4,html body.light-theme .hero-text h1,html body.light-theme .section-title{color:#1d1730!important;-webkit-text-fill-color:#1d1730!important;background:none!important}
+html body.light-theme .hero-section h1 span,html body.light-theme .typing-text,html body.light-theme #primary-typing{background:linear-gradient(92deg,#4d7c0f,#db2777 55%,#ea580c)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
